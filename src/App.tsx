@@ -29,7 +29,7 @@ function App() {
         <section className="average-section">
           <div className="average-card">
             <h2>Средний курс за месяц</h2>
-            <p className="average-value">{monthlyAverage.toFixed(2)}</p>
+            <p className="average-value">{monthlyAverage.toFixed(4)}</p>
             <p className="average-label">BYN/USD</p>
           </div>
         </section>
