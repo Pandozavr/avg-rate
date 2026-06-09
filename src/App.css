@@ -237,3 +237,13 @@ body {
   }
 }
 
+.current-salary {
+    height: 32px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    width: 200px;
+    border: none;
+    padding: 2px;
+    border-bottom: 1px #323232 solid;
+}

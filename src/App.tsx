@@ -1,9 +1,13 @@
 import './App.css';
 import RateCard from './components/rate-card';
 import { useGetData } from './hooks/use-get-data';
+import {CurrentSalary} from './components/current-salary';
+import {getLocalStorageItem, LOCAL_STORAGE_KEY} from './utils/locale-storage.ts';
 
 function App() {
  const { todayRate, yesterdayRate, tomorrowRate, isLoading, monthlyAverage } = useGetData();
+
+ const salaryFromStorage = Number(getLocalStorageItem(LOCAL_STORAGE_KEY.CURRENT_SALARY));
 
   if (isLoading) {
     return (
@@ -36,14 +40,16 @@ function App() {
 
         <section className="salary-section">
           <div className="salary-card">
-            <h2>Зарплата</h2>
+            <h2>Зарплата BYN</h2>
             <div className="salary-info">
               <div className="salary-item">
-                <span className="salary-value">{(2300 * monthlyAverage).toFixed(2)} BYN</span>
+                <span className="salary-value">{(salaryFromStorage * monthlyAverage).toFixed(2)} BYN</span>
               </div>
             </div>
           </div>
         </section>
+
+        <CurrentSalary />
       </main>
     </div>
   );
